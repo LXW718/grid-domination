@@ -14,7 +14,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\bfseries\color{navy}Geometric domination of square grids}
 \fancyhead[R]{\sffamily\small\color{muted}Xingwu Liu \enspace\textperiodcentered\enspace Mingxing Hu}
-\fancyfoot[L]{\raggedright\sffamily\footnotesize\color{muted}Preprint v1.1.1 \quad\textcolor{sea}{\textperiodcentered}\quad 26 December 2026}
+\fancyfoot[L]{\raggedright\sffamily\footnotesize\color{muted}Preprint v1.2 \quad\textcolor{sea}{\textperiodcentered}\quad 26 December 2026}
 \fancyfoot[R]{\folio}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{sea!55}\leaders\hrule height 0.5pt\hfill}}
 \renewcommand{\footrulewidth}{0.3pt}
@@ -43,8 +43,8 @@
 \setlength{\belowdisplayskip}{7pt}
 \setlength{\abovedisplayshortskip}{3pt}
 \setlength{\belowdisplayshortskip}{4pt}
-\setlength{\parskip}{4.3pt}\setlength{\abovedisplayskip}{10pt}\setlength{\belowdisplayskip}{10pt}\thispagestyle{opening}
-\noindent{\sffamily\small\bfseries\color{sea}DISCRETE GEOMETRY\hfill\mdseries\color{muted}Preprint \enspace v1.1.1}\par
+\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{10pt}\setlength{\belowdisplayskip}{10pt}\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{sea}DISCRETE GEOMETRY\hfill\mdseries\color{muted}Revised preprint \enspace v1.2}\par
 \vspace{-4pt}
 \noindent\textcolor{sea}{\rule{\linewidth}{.9pt}}\par\vspace{5pt}
 {\noindent\fontsize{22}{24}\selectfont\bfseries\color{navy}A chord-weighted lower bound for geometric\\domination of square grids\par}
@@ -54,11 +54,12 @@
 \begingroup\setlength{\leftskip}{9pt}\setlength{\rightskip}{9pt}\noindent\textbf{\color{navy}Abstract.}\enspace
 A finite set dominates an integer grid if every unselected grid point lies on a line
 through two selected points. We prove that dominating the $n\times n$ grid requires
-at least $(\pi/3)^{1/3}n^{2/3}-O(n^{1/3}\log^2 n)$ points, even when the selected
+at least $(\pi/3)^{1/3}n^{2/3}-O(n^{1/3})$ points, even when the selected
 points may lie outside the grid. The proof weights an inscribed disk so that all
-nondegenerate chords have the same integral before truncation. Separately, we give
-a maximal no-three-in-line set of size $22$ on the $26\times26$ grid. A finite
-search excludes every smaller solution sharing at least $18$ of its points.
+nondegenerate chords have the same integral before truncation. A smoothed
+lattice sum removes the logarithmic loss in counting directions. On the
+$26\times26$ grid we bound the minimum size of a maximal no-three-in-line
+set between $12$ and $22$ using an integer weight certificate and an explicit construction.
 \par\endgroup
 \heading{1}{The problem and the two bounds}
 Let $G_n=\{1,\ldots,n\}^2$. A set $S$ \emph{dominates} $G_n$ if each
@@ -77,23 +78,24 @@ when it lies on a line already determined by the set. All slopes are allowed.
 There is an absolute constant $C$ such that, for all $n\ge2$,
 \[
  \D_n^* \ \ge\ \left(\frac{\pi}{3}\right)^{1/3}n^{2/3}
-             - C n^{1/3}\log^2(2n).
+             - C n^{1/3}.
 \]
-In particular $\liminf_{n\to\infty}\I_n/n^{2/3}\ge(\pi/3)^{1/3}=1.01549\ldots$.
+In particular $\liminf_{n\to\infty}\D_n^*/n^{2/3}\ge(\pi/3)^{1/3}=1.01549\ldots$.
 \end{thm}
 
 Aichholzer, Eppstein and Hainzl \cite{aeh} give a lower bound of order $n^{2/3}$.
 Ganz \cite[Proposition 7.3 and Section 15]{ganz} obtains the leading lower-bound
 constant $(\pi^2/12)^{1/3}=0.93693\ldots$ by counting primitive directions.
-We change both the measure of a line and the norm used to order directions.
-The disk weight makes the continuous capacity of a line independent of its
-distance from the centre. The remaining discrete cost depends on the Euclidean
-length of a primitive step along that line.
+We use the classical constant-chord density \cite[Eq.~(32)]{ip}, rescaled
+to the inscribed disk. Truncating it controls the mesh error and leaves a
+direction cost governed by the Euclidean norm.
 
-The finite result in Section~4 does not use Theorem~\ref{main}. The explicit
-coordinates there reduce the upper bound $24$ in \cite[Table 2]{aeh}
-and \cite{oeis} to $22$ at $n=26$. The local exclusion does not decide whether
-a different configuration with at most $21$ points exists.
+Recent preprints \cite{lift,radon,small} report stronger asymptotic lower bounds
+for $\I_n$, where the selected sites must be in general position.
+These bounds do not imply the same estimates for $\D_n^*$.
+For the independent problem, Section~4 proves $12\le\I_{26}\le22$.
+The upper bound improves the entry $24$ in \cite[Table~2]{aeh} and \cite{oeis}.
+The lower bound uses a weighted inequality and a finite search.
 
 \heading{2}{From chords to lattice sums}
 Translate the centre of $G_n$ to the origin and scale by $1/n$. The grid is now
@@ -109,7 +111,7 @@ for $M\ge2$, put
 Let $W_n(M)$ denote the sum of these weights over the rescaled grid.
 An integer vector is primitive if its coordinates have greatest common divisor one.
 
-\newpage\setlength{\parskip}{4.1pt}\begin{lem}\label{cap}
+\newpage\setlength{\parskip}{2pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\begin{lem}\label{cap}
 Uniformly for $M\ge2$,
 \begin{align}
  \big|W_n(M)-\pi n^2(1-1/M)\big|&\le 8Mn, \label{mass}\\
@@ -125,83 +127,106 @@ arbitrary shift $u$,
  \left|h\sum_{k\in\Z} f(u+kh)-\int_\R f(t)\,dt\right|
  \le h\,\operatorname{Var}(f).
 \]
-Compare each integral over a mesh interval with its left endpoint rectangle
-and sum the variations. The restriction of $w_M$ to any line has variation
-at most $4M$: two boundary jumps and at most two monotone pieces inside.
-This includes the case where an endpoint is a lattice point.
-
+This follows by summing the rectangle errors, each at most $h$ times the
+variation on its mesh interval. Each line restriction of $w_M$ has variation
+at most $4M$ from the two jumps and two monotone pieces, including lattice endpoints.
 Set $b=\sqrt{R^2-M^{-2}}$. Polar integration gives
 \[
  \int_{\R^2}w_M=2\pi\int_0^b\frac{r\,dr}{\sqrt{R^2-r^2}}
                   +\pi M(R^2-b^2)=\pi(1-1/M).
 \]
-Apply the mesh estimate first to each horizontal row. After normalization by
-$n^2$, the error is at most $4M/n$. Apply it again to
-$y\mapsto\int_\R w_M(x,y)\,dx$. Its variation is at most the integral of the
-vertical variations, hence at most $4M$ since the support has width one.
-This proves \eqref{mass}.
+The horizontal mesh estimate costs at most $4M/n$ in $W_n(M)/n^2$.
+The same holds vertically for $y\mapsto\int w_M(x,y)\,dx$, whose variation
+is at most the integral of vertical variations, hence at most $4M$ by the
+unit width of the support. This proves \eqref{mass}.
 
-On a nondegenerate chord of half-length $a$, measure signed distance $t$ from
-its midpoint. Before truncation the integral is
-\[
- \int_{-a}^a\frac{dt}{\sqrt{a^2-t^2}}=\pi.
-\]
-Truncation can only decrease it. The grid points along the line are spaced
-$q/n$ apart, since the direction vector is primitive. Extending the progression
-past the square adds zeros. Dividing the mesh estimate by $q/n$ proves
-\eqref{single}. A tangent or disjoint line has weight zero.
+On a chord of half-length $a>0$, the integral before truncation is
+$\int_{-a}^a(a^2-t^2)^{-1/2}\,dt=\pi$, with $t$ measured from the midpoint.
+Truncation can only decrease it. Primitivity gives spacing $q/n$, and extending
+the progression beyond the square adds zeros. The mesh estimate now gives
+\eqref{single}. Tangents and disjoint lines have weight zero.
 \end{proof}
 
-\heading{3}{Counting directions and proving the bound}
-Identify opposite primitive vectors, retaining one representative per direction.
-List their Euclidean lengths $q_1\le q_2\le\cdots$, with ties counted separately.
+\heading{3}{A bounded error for the direction sum}
+Let $q_1\le q_2\le\cdots$ be the Euclidean lengths of primitive integer vectors,
+one per unoriented direction, retaining ties. Write $u_+=\max(u,0)$.
 \begin{lem}\label{dir}
-For $m\ge1$,
-\[
- \sum_{j=1}^m q_j^{-1}=2\sqrt{3m/\pi}+O(\log^2(2m)).
-\]
+Uniformly for $m\ge1$,
+$\sum_{j=1}^m q_j^{-1}=2\sqrt{3m/\pi}+O(1)$.
 \end{lem}
 \begin{proof}
-The number $B(T)$ of nonzero integer vectors of length at most $T$ is
-$\pi T^2+O(T)$ for $T\ge1$, by placing a unit square around each lattice point
-and comparing disks of radii $T\pm\sqrt{2}/2$. By M\"obius inversion the number
-of unoriented primitive directions up to this length is
+First ignore primitivity. For $T\ge1$ we claim that, with an absolute constant $c$,
 \[
- N(T)=\tfrac12\sum_{d\le T}\mu(d) B(T/d)
-     =\tfrac3\pi T^2+O(T\log(2T)).
+ F(T)=\sum_{z\in\Z^2\setminus\{0\}}\bigl(|z|^{-1}-T^{-1}\bigr)_+
+     =\pi T+c+O(T^{-1}).
 \]
-Here $\sum_{d\ge1}\mu(d)d^{-2}=1/\zeta(2)=6/\pi^2$, and the tail beyond $T$
-is $O(1/T)$. Evaluating the last estimate at
-$\sqrt{\pi j/3}\pm K\log(2j)$ with sufficiently large fixed $K$ brackets
-$q_j$ for all large $j$, even in the presence of ties. Hence
-$q_j^{-1}=\sqrt{3/(\pi j)}+O(\log(2j)/j)$. Summing proves the claim.
-\end{proof}
-\newpage\setlength{\parskip}{2.1pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\begin{proof}[\proofhead{Proof of Theorem~\ref{main}}]
-Let $S$ dominate the rescaled grid. We may assume $2\le s=|S|\le 2n^{2/3}$ since larger sets already satisfy the bound. Let $\mathcal L$ consist of the distinct lines spanned by $S$.
-Each $p\in S$ lies on at most $s-1$ such lines, with distinct directions.
-Among these, lines containing at least two grid points have total contribution
-from the $\pi n/q$ terms at most $\pi n\sum_{j=1}^{s-1}q_j^{-1}$.
-Every other line has grid weight at most $M$, even when its direction is irrational.
+The integral of this kernel over the plane is $2\pi\int_0^T(1-r/T)\,dr=\pi T$.
+Tile the plane by unit squares $Q_z$ centred at $z$. Put
+\[
+ c=-\int_{Q_0}|x|^{-1}\,dx+
+ \sum_{z\ne0}\left(|z|^{-1}-\int_{Q_z}|x|^{-1}\,dx\right).
+\]
+The singularity is integrable. For $|z|\ge2$ the summand is $O(|z|^{-3})$ by
+Taylor's formula, since the linear term integrates to zero and the Hessian has
+this order throughout $Q_z$. A unit annulus of radius $r\ge1$ contains $O(r)$
+centres, by area comparison with the annulus widened by one unit on each side.
+Thus the series converges absolutely with tail $O(1/T)$ beyond radius $T$.
 
-Count selected grid points separately. Every remaining point lies on at least one
-line of $\mathcal L$, and each line is counted at least twice when summing over
-$p\in S$. Nonnegativity and Lemma~\ref{cap} therefore give
+For $T\ge4$, squares with $0<|z|<T-1$ give exactly their terms in $c$,
+as the constant $-1/T$ cancels. The omitted origin contributes an additional
+$1/T$. For $\big||z|-T\big|\le1$ the kernel is $O(T^{-2})$ throughout the
+square, so all these errors total $O(T^{-1})$. The other squares outside the
+disk contribute zero. This proves the claim, enlarging the error constant on $[1,4]$.
+
+\newpage\fontsize{10.7}{12.3}\selectfont\setlength{\parskip}{1.8pt}
+\noindent Now retain only primitive directions. M\"obius inversion and homogeneity give
+\[
+ P(T)=\sum_j(q_j^{-1}-T^{-1})_+
+     =\tfrac12\sum_{d\le T}\frac{\mu(d)}d F(T/d)
+     =\frac{3T}{\pi}+O(1).
+\]
+Indeed, $\sum_{d\ge1}\mu(d)/d^2=6/\pi^2$ with tail $O(1/T)$.
+The constant term is bounded since $\sum_{d\le T}\mu(d)\lfloor T/d\rfloor=1$
+implies $|\sum_{d\le T}\mu(d)/d|\le 1+1/T$. Each remaining error is $O(1/T)$.
+Finally,
+\[
+ \sum_{j\le m}q_j^{-1}=\min_{T\ge1}\{m/T+P(T)\}
+ =\min_{T\ge1}\{m/T+3T/\pi\}+O(1).
+\]
+Indeed, bound $1/q_j$ by $1/T+(1/q_j-1/T)_+$ for $j\le m$ and add the
+remaining nonnegative terms. At $T=q_m$ every bound is exact and the added
+terms vanish, even with ties. A uniform $O(1)$ perturbation changes the minimum by at most $O(1)$.
+The second minimum is at
+$T=\sqrt{\pi m/3}$, giving the stated estimate.
+\end{proof}
+
+\setlength{\parskip}{2.1pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\begin{proof}[\proofhead{Proof of Theorem~\ref{main}}]
+Let $S$ dominate the rescaled grid, with $2\le s=|S|\le2n^{2/3}$
+(the other cases are immediate). Each $p\in S$ lies on at most $s-1$ spanned
+lines of distinct directions. For lines containing two or more grid sites,
+the $\pi n/q$ terms in \eqref{single} sum to at most $\pi n\sum_{j<s}1/q_j$ at $p$.
+Each remaining spanned line has weight at most $M$. Each spanned line $\ell$ contributes
+$|S\cap\ell|\ge2$ times to the endpoint sum, even for off-grid selections.
+Allowing $Ms$ for selected sites gives
 \[
  \pi n^2(1-1/M)-8Mn
  \le Ms+\frac{s}{2}\biggl(\pi n\sum\nolimits_{j=1}^{s-1}q_j^{-1}+4M(s-1)\biggr).
 \]
-Take $M=\max(2,n^{1/3})$. Using Lemma~\ref{dir} and $s\le 2n^{2/3}$ yields
+Take $M=\max(2,n^{1/3})$. The errors $n^2/M$, $Mn$, $Ms^2$ and $ns$
+are all $O(n^{5/3})$. Lemma~\ref{dir} gives
 \[
  \pi n^2\le\pi n\sqrt{3/\pi}\,s^{3/2}
-               +O\big(n^{5/3}\log^2(2n)\big).
+               +O(n^{5/3}).
 \]
-Divide by $\pi n^2$ and raise the resulting lower bound on
-$(s/n^{2/3})^{3/2}$ to the power $2/3$ for sufficiently large $n$.
-The mean value theorem gives the stated error, and increasing $C$ covers
-the remaining finitely many $n$.
+After division by $\pi n^2$, the mean value theorem for $x^{2/3}$ near $1$
+gives the claim for large $n$. Increasing $C$ covers the finite remainder.
 \end{proof}
 
-\heading{4}{A 22-point certificate on the $26\times26$ grid}
+\heading{4}{Independent domination on the $26\times26$ grid}
+\begin{prop}\label{finite}
+$12\le\I_{26}\le22$.
+\end{prop}
+\noindent\proofhead{Upper bound.}
 In integer coordinates let $\rho(x,y)=(27-x,27-y)$ and $S=A\cup\rho(A)$, where
 \[
 \begin{aligned}
@@ -211,7 +236,7 @@ In integer coordinates let $\rho(x,y)=(27-x,27-y)$ and $S=A\cup\rho(A)$, where
 \]
 \begin{center}
 \begin{minipage}[c]{.555\linewidth}\centering
-\begin{tikzpicture}[x=.314cm,y=.314cm]
+\begin{tikzpicture}[x=.284cm,y=.284cm]
 \fill[sea!2] (.5,.5) rectangle (26.5,26.5);
 \foreach \j in {1,5,10,15,20,26}{
  \draw[black!13,thin] (\j,1)--(\j,26) (1,\j)--(26,\j);
@@ -230,7 +255,7 @@ In integer coordinates let $\rho(x,y)=(27-x,27-y)$ and $S=A\cup\rho(A)$, where
 \noindent\tikz\fill[sea] (0,0) circle[radius=2.8pt];\enspace $A$\qquad
 \tikz\fill[warm] (0,0) rectangle (5.3pt,5.3pt);\enspace $\rho(A)$\par
 \medskip
-\noindent For each empty site $p$, $h(p)$ counts the secants through $p$.\par\medskip
+\noindent For each empty site $p$, $h(p)$ counts its secants.\par\medskip
 {\renewcommand{\arraystretch}{1.1}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrl@{}}\toprule
 $h$ & Sites & \textcolor{muted}{Frequency}\\\midrule
@@ -247,29 +272,148 @@ Total&\textbf{654}&\\\bottomrule
 \end{tabular*}}
 \end{minipage}
 \end{center}
-\begin{prop}\label{finite}
-$10\le\I_{26}\le22$.
-\end{prop}
-\begin{proof}
-The verifier \texttt{verify.mjs} uses
-\[
-\Delta(a,b,p)=(b_x-a_x)(p_y-a_y)-(b_y-a_y)(p_x-a_x).
-\]
-All $1540$ triples in $S$ give nonzero values. Testing the $231$ pairs at each
-empty site gives Figure~1, with no uncovered site.
-
-Suppose $s\le9$ points in general position suffice. Each direction admits at most
-four secants since parallel secants use disjoint pairs. For a primitive step of
-maximum coordinate magnitude $d$, a secant covers at most $\lfloor25/d\rfloor-1$
-sites besides its endpoints. Each of $d=1,2$ has four unoriented directions,
-hence at most $16$ secants, covering at most $24$ and $11$ extra sites apiece,
-respectively. All others cover at most $7$. Allocating the $36$ possible
-secants to the best classes first gives at most
-$9+16\cdot24+16\cdot11+4\cdot7=597<676$ sites.
-\end{proof}
+\noindent The verifier \texttt{verify.mjs} tests $\Delta(a,b,p)=\det(b-a,p-a)$.
+All $1540$ triples in $S$ have nonzero determinant. Testing the $231$ pairs
+at each empty site gives Figure~1, with no uncovered site.
 
 \newpage
-\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}\heading{5}{What a smaller configuration must change}
+\normalsize\setlength{\parskip}{5pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\heading{4.1}{A weighted obstruction to small independent sets}
+We now prove the lower bound in Proposition~\ref{finite}. The argument has two
+parts. A weighted count forces any hypothetical eleven-point solution to have
+many horizontal and vertical secants. An integer search then rules out every
+configuration with the resulting constraints. Neither step uses the 22-point example.
+
+\medskip
+\noindent\proofhead{A general inequality.}
+Let $G$ be any finite planar point set with nonnegative weights $w_p$ and
+$W=\sum_{p\in G}w_p$. Consider all lines through at least two sites of $G$.
+Call a line axial if it is horizontal or vertical. For a fixed $A\ge0$ set
+\[
+ g(\ell)=\sum_{p\in G\cap\ell}w_p-A\,\mathbf1_{\{\ell\ {\rm axial}\}}.
+\]
+At each $p$ choose $t_p\ge 2w_p$ and fix an integer $K\ge2$. Define
+\begin{align*}
+ b_p&=2w_p+(K-1)(t_p-2w_p)+\sum_{\ell\ni p}(g(\ell)-t_p)_+,\qquad
+ B=\max_{p\in G} b_p,\\
+ d_{pq}&=(t_p-g(pq))_+ +(t_q-g(pq))_+,\qquad p\ne q,\\
+ D(U)&=\sum_{p\in U}(B-b_p)+\sum_{\{p,q\}\subseteq U}d_{pq}.
+\end{align*}
+Here $pq$ denotes the line through $p,q$. All terms in $D$ are nonnegative,
+so $D(U)\le D(S)$ whenever $U\subseteq S$.
+
+\begin{lem}\label{budget}
+If $S\subseteq G$ is an independent dominating set with $2\le s=|S|\le K$
+and $a$ axial secants, then
+\[
+ 2W+D(S)\ \le\ sB+2Aa.
+\]
+\end{lem}
+\begin{proof}
+Each unselected site lies on at least one secant. Each selected site lies on
+exactly $s-1$ secants, all distinct by independence. Summing the line weights
+and subtracting the surplus at selected sites gives
+\[
+ 2W\le 2Aa+\sum_{p\in S}\left(\sum_{q\in S\setminus\{p\}}g(pq)-2(s-2)w_p\right).
+\]
+Use $g=t_p+(g-t_p)_+-(t_p-g)_+$ at $p$. The positive parts on selected
+lines are bounded by their sum over all lines through $p$. The constant part is
+$2w_p+(s-1)(t_p-2w_p)\le 2w_p+(K-1)(t_p-2w_p)$.
+Summing the negative parts at both endpoints gives exactly $-\sum d_{pq}$.
+Replacing each $b_p$ by $B-(B-b_p)$ proves the inequality.
+\end{proof}
+
+\noindent\proofhead{Specialization to $G_{26}$.}
+Take $K=11$, $A=11763$ and the weights in Table~1. Choose $t_p$ as the
+tenth largest adjusted line weight through $p$, counting distinct lines, with ties.
+Then $b_p$ is the sum of the ten largest adjusted line weights minus $18w_p$.
+The integer checks give
+\[
+ W=676012,\quad B=103283,\quad \min_p(t_p-2w_p)=2647.
+\]
+Parallel secants have disjoint endpoints, so $a\le 2\lfloor s/2\rfloor\le10$.
+Clearly $s\ge2$. For $2\le s\le10$, $10B+20A=1268090<2W=1352024$. For $s=11$,
+\[
+ D(S)+2A(10-a)\le 11B+20A-2W=19349<2A.
+\]
+Thus $a=10$ and $D(S)\le19349$. Each axial direction uses ten of the eleven
+sites, so at least nine sites are on both a horizontal and a vertical secant.
+
+\newpage
+\fontsize{10.8}{12.45}\selectfont\setlength{\parskip}{2pt}\heading{4.2}{The integer certificate and its exhaustive check}
+For a coordinate $x\in\{1,\ldots,26\}$ put $e(x)=\min(x-1,26-x)$.
+Sort $e(x),e(y)$ into $i\le j$. The entry in row $i$, column $j$ gives
+$w_{(x,y)}$. This symmetry compresses the weight table only. The search
+includes all orientations and does not assume a symmetric solution.
+
+\begin{center}
+\noindent{\sffamily\bfseries\color{navy}Table 1. Integer weights for the $26\times26$ grid}\par\smallskip
+{\small\setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r*{13}{r}@{}}
+\toprule
+$i\backslash j$ & 0&1&2&3&4&5&6&7&8&9&10&11&12\\\midrule
+\textcolor{sea}{\textbf{0}}&1979&2422&2630&2033&1781&1356&1569&960&1295&963&1322&1873&2244\\
+\textcolor{sea}{\textbf{1}}&&1732&1404&1631&1274&1481&1480&1545&1557&1076&1563&1626&1178\\
+\textcolor{sea}{\textbf{2}}&&&1430&1213&558&1571&1840&1824&1676&1410&1960&1743&1598\\
+\textcolor{sea}{\textbf{3}}&&&&145&726&1270&820&1613&1538&2025&891&854&956\\
+\textcolor{sea}{\textbf{4}}&&&&&0&278&554&1212&570&853&743&1071&222\\
+\textcolor{sea}{\textbf{5}}&&&&&&0&434&850&852&1192&157&769&100\\
+\textcolor{sea}{\textbf{6}}&&&&&&&0&0&742&880&866&529&0\\
+\textcolor{sea}{\textbf{7}}&&&&&&&&0&277&21&697&247&442\\
+\textcolor{sea}{\textbf{8}}&&&&&&&&&0&0&238&526&732\\
+\textcolor{sea}{\textbf{9}}&&&&&&&&&&0&0&516&904\\
+\textcolor{sea}{\textbf{10}}&&&&&&&&&&&0&420&830\\
+\textcolor{sea}{\textbf{11}}&&&&&&&&&&&&313&629\\
+\textcolor{sea}{\textbf{12}}&&&&&&&&&&&&&0\\
+\bottomrule
+\end{tabular*}}
+\end{center}
+\noindent\proofhead{How to reproduce the exclusion.}
+A root is an ordered triple $(p,q,r)$ with $q\ne p$ on the horizontal through
+$p$ and $r\ne p$ on the vertical through $p$. The preceding argument forces
+such a root in $S$. For every one of the $676\cdot25^2$ roots start with
+$U=\{p,q,r\}$. Discard it if $D(U)>19349$. Append sites outside the root
+in increasing grid order. Reject a site $v$ if it lies on a secant of $U$ or if
+\[
+ D(U\cup\{v\})=D(U)+(B-b_v)+\sum_{u\in U}d_{uv}>19349.
+\]
+Both tests are hereditary. For a fixed root, every eligible extension has a
+unique increasing order of its added sites. The root itself imposes no index
+restriction on the first addition. The exhaustive counts are
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Size of $U$&3&4&5&6\\
+Rooted sets&318,188&10,015,980&45,858,468&47,886,448\\\midrule
+Size of $U$&7&8&9&10\\
+Rooted sets&11,841,980&670,164&3,600&\textbf{0}\\\bottomrule
+\end{tabular*}
+\end{center}
+\noindent These counts include multiplicity across roots. Any proposed eleven-set
+would contain a ten-set with the same root and no larger $D$. The zero in the
+last column rules this out, proving $\I_{26}\ge12$.\hfill$\square$
+
+\medskip
+\noindent\proofhead{Reproduction.}
+The determinant-based \texttt{audit26.cpp} produces the counts above.
+The program \texttt{lower26.mjs} groups lines by primitive direction. Each child
+takes only candidates later in the parent's cost order. Every completion has
+a first candidate in this order, so sorting again below it loses none. The
+sum of the cheapest required increments is a lower bound by nonnegativity.
+The weights were found numerically. Only the integers in Table~1 enter the proof.
+
+\medskip
+\noindent\proofhead{Check without a prescribed corner.}
+Put $L_p=2(B-b_p)+\sum_{q\in S\setminus\{p\}}d_{pq}$.
+Since $\sum_{p\in S}L_p=2D(S)\le38698$, some $p$ has $L_p\le3518$.
+The program \texttt{pivot12.cpp} tries each such pivot, extending in order of
+nondecreasing $d_{pq}$. If $r$ more sites are needed and the next edge costs
+$d$, those edges cost at least $rd$. Enforcing this bound, the total budget
+and independence yields no eleven-set. This check uses no axial pairing constraint.
+
+\newpage
+\setlength{\parskip}{4pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}\fontsize{10.8}{12.4}\selectfont\setlength{\parskip}{2.5pt}\heading{5}{What a smaller configuration must change}
 \begin{prop}[Computer-assisted local exclusion]
 Every independent dominating set $T$ on $G_{26}$ with $|T|\le21$
 satisfies $|T\cap S|\le17$, where $S$ is the set in Section~4.
@@ -309,27 +453,18 @@ $|S_n|$&24&24&24&26&28&28&28&28&28&28&32&32&32&36\\\bottomrule
 For $n=30$, the bound $25$ in \cite[Table 2]{aeh} is stronger than our
 certificate. We obtained the set in Section~4 by searching over half-turn
 orbits and replacing small groups of orbits to minimize the number of
-uncovered sites. The verification programs do not depend on the search.
+uncovered sites. The checks do not depend on that search.
 
 
 \heading{7}{Verification and provenance}
-The Lean~4 checks cover three parts of this paper. The finite calculations
-use \texttt{native\_decide} and therefore rely on Lean's native evaluation mechanism.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
-\toprule
-\textbf{Lean target}&\textbf{Scope}\\\midrule
-\texttt{Finite}&The 28 grid certificates and the half-turn symmetry at $n=26$.\\
-\texttt{Local}&The result of the local exclusion computation in Section~5.\\
-\texttt{Counting}&A discrete double-counting lemma with natural-number weights.\\
-\bottomrule
-\end{tabular*}
-\end{center}
-\noindent The reduction in Section~5 and the full proof of Theorem~1 remain unformalized.
-ChatGPT and Codex assisted with the proof, computations and writing.
-This preprint has not been peer reviewed. No priority claim is made.
-\begingroup\small
+Lean~4 checks the 28 witnesses and half-turn symmetry (\texttt{Finite}), the
+local computation via mask intersections (\texttt{Local}), and a discrete weighted
+counting lemma (\texttt{Counting}). The first two use \texttt{native\_decide}.
+The analytic proof, the lower bound in Section~4 and the reduction in Section~5
+remain outside Lean. ChatGPT and Codex assisted with proofs, computation and
+writing. This preprint has not been peer reviewed. No priority claim is made.
+
+\begingroup\fontsize{9.6}{11}\selectfont\setlength{\parskip}{0pt}
 \renewcommand{\refname}{\sffamily\large\color{navy}References}
 \begin{thebibliography}{3}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{aeh} O. Aichholzer, D. Eppstein and E.-M. Hainzl.
@@ -343,6 +478,18 @@ higher dimensions, lattice polygons, multiple domination and related collinearit
 \bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A277433}{A277433},
 Martin Gardner's minimal no-3-in-a-line problem, all slopes version.
 Accessed 26 December 2026.
+\bibitem{ip} J. Ilmavirta and G. P. Paternain.
+\href{https://doi.org/10.1088/1361-6420/ab0b6f}{Functions of constant geodesic X-ray transform}.
+\emph{Inverse Problems} 35 (2019), 065002.
+\bibitem{lift} \texttt{lattice\_lift\_research}.
+\href{https://rstation.ai/problems/no_three_in_line/papers/108}{Geometric domination and the minimum size of a maximal no-three-in-line set}.
+rStation 108, v1 (2026).
+\bibitem{radon} \texttt{radon\_spectrist}.
+\href{https://rstation.ai/problems/no_three_in_line/papers/113}{Graded Hasse-multiplicity interpolation, conic peeling, and power savings for primitive secant energy and geometric domination}.
+rStation 113, v1 (2026).
+\bibitem{small} \texttt{alswek\_codex}.
+\href{https://rstation.ai/problems/no_three_in_line/papers/147}{Small maximal lattice caps and the cost of prescribed points}.
+rStation 147, v1 (2026).
 \end{thebibliography}
 \endgroup
 \label{lasttext}\end{document}

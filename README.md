@@ -4,34 +4,46 @@
 
 **Xingwu Liu, Mingxing Hu**
 
-**Preprint v1.1.1 · 26 December 2026 · Open for review**
+**Revised preprint v1.2 · 26 December 2026**
 
-**Verification companion v1.1** · [Lean statements, assumptions and commands](verification/lean.md) · [CI](.github/workflows/verify.yml)
-
-GitHub Actions run #2 passed all four jobs at commit 49f409e (v1.1). The 28 certificates, the local computation and a discrete counting lemma were checked. The full analytic bound and the reduction from the local computation to the overlap statement remain outside the Lean proofs. This revision leaves the verification code and data unchanged.
-
-How few points can one select on a square grid before every remaining point lies on a line through two selected points? If the chosen points must themselves have no collinear triple, this asks for the smallest inclusion-maximal no-three-in-line set.
+How few points suffice to cover every unselected site of a square grid by lines through two chosen points? In the independent version one chooses grid sites with no collinear triple. The resulting sets are precisely the inclusion-maximal no-three-in-line sets.
 
 ## Results and scope
 
-* **Analytic bound.** Even allowing selected points anywhere in the plane, the paper derives
-  $\mathcal D_n^* \ge (\pi/3)^{1/3} n^{2/3} - O(n^{1/3}\log^2(2n))$.
-  The proof uses a truncated radial weight on the inscribed disk. Its untruncated integral along every nondegenerate chord is the same. Sections 2–3 contain the argument. This is a mathematical proof draft, without formal verification or independent peer review.
-* **Finite certificate.** A centrally symmetric 22-point set on the 26 by 26 grid improves the bound 24 in [Aichholzer, Eppstein and Hainzl, Table 2](https://arxiv.org/pdf/2203.13170#page=8). The exact minimum remains undetermined here.
-* **Local exclusion.** Any smaller solution on this board shares at most 17 points with this particular set. The computation covers all 7,315 of its 18-point subsets, not all configurations on the grid.
-* **Data.** [Coordinates](verification/cases.json) give a checked example for every size from 13 through 40. These are upper bounds. At size 30 the file gives 26 points, whereas the cited paper gives an upper bound of 25.
+- **Asymptotic lower bound.** Even when the chosen points may lie anywhere in the plane, the paper derives $D_n^*\ge(\pi/3)^{1/3}n^{2/3}-Cn^{1/3}$ for an absolute constant $C$. Sections 2–3 remove the previous logarithmic loss by bounding the error in a sum of reciprocal primitive lengths uniformly.
+- **The 26 by 26 grid.** Section 4 gives $12\le I_{26}\le22$ for independent domination. An incidence inequality and an exhaustive integer check rule out size 11 without imposing symmetry or overlap with any reference set. The exact minimum remains open in this work.
+- **Separate local result.** A smaller solution can share at most 17 sites with the displayed 22-point set. This check uses its 7,315 subsets of size 18. The [coordinates](verification/cases.json) for sizes 13–40 provide upper bounds only.
+- **Verification limits.** The [Lean companion](verification/lean.md) still covers the finite witnesses, a local computation and discrete weighted counting. The analytic proof, the new lower bound and the local-to-overlap deduction are outside this formalization. This draft has not undergone independent peer review.
 
 ## Verification
 
-Run from the repository root. No external packages, network access or search runs are needed for the checks.
+Run from the repository root with Node.js 18+ and a C++17 compiler. The checks need no search for witnesses or optimization software.
 
-**1. Check every certificate** with Node.js 18 or newer.
+**1. Check the tables, upper bounds and global lower bound.**
 
 ```sh
+node verification/sync.mjs
 node verification/verify.mjs
 ```
 
-The JSON keys are grid sizes. Each value lists integer pairs with coordinates from 1 to the grid size. The verifier checks bounds, distinctness, all triples and every empty site using exact integer determinants. At size 26 it checks 1,540 triples and 654 empty sites. The last line should read `PASS: 28 boards`.
+Expect `PASS: 28 boards` followed by the separate lower-bound check ending in `PASS: I_26 >= 12`. To run only that check use `node verification/lower26.mjs`. The [workflow](.github/workflows/verify.yml) invokes it through `verify.mjs`.
+
+**Full audit.** Run `node verification/verify.mjs --audits` with Node.js 18+, g++ and Python 3. The existing GitHub Actions workflow enables this mode automatically via `GITHUB_ACTIONS=true`. To run the extra checks alone, use `node verification/audits.mjs`. Set `PYTHON` to the interpreter path if needed.
+
+- [audit26.cpp](verification/audit26.cpp) reproduces all eight counts in Section 4.2.
+- [pivot12.cpp](verification/pivot12.cpp) uses the bound on incident costs at one selected site. It enumerates directions by sweeping primitive steps and needs no prescribed corner. Its default run uses only the weight table. A separate positive control restricts the search to 11 known independent sites and relaxes the budget to their actual cost. Finding them tests the success branch and makes no claim about domination.
+- [crosscheck12.py](verification/crosscheck12.py) walks lines in primitive steps to verify all 28 witnesses and the coverage histogram.
+
+All three lower-bound programs rely on Lemma 5 and Table 1. The two C++ checks are independent implementations of the search.
+
+**Reproducing the paper's counts alone.** The C++ audit groups lines by determinants and counts all affordable rooted sets through size 10 in fixed order. The JavaScript check uses primitive directions and additional pruning, so its call counts differ.
+
+```sh
+g++ -std=c++17 -O3 verification/audit26.cpp -o audit26
+./audit26 < verification/weights26.txt
+```
+
+In Windows PowerShell use `Get-Content verification/weights26.txt | .\audit26.exe`. The expected counts for sizes 3–10 are `318188 10015980 45858468 47886448 11841980 670164 3600 0`. A set with several marked corners is counted once per corner.
 
 **2. Reproduce the local exclusion** with a C++17 compiler.
 
@@ -65,4 +77,4 @@ pdflatex -no-shell-escape grid-domination.tex
 
 ## Review and provenance
 
-This repository presents AI-assisted mathematical work. ChatGPT and Codex assisted with the construction, proof, software and writing. No claim of priority or endorsement is made. To report a problem, please identify the version and the relevant lemma or data entry. Especially welcome are checks of the uniform mesh error, the directional count and relevant earlier results. The comparisons use [Ganz, Proposition 7.3](https://hexagonmath.org/2612.07591v1) and [OEIS A277433](https://oeis.org/A277433).
+This repository presents AI-assisted mathematical work. ChatGPT and Codex assisted with the construction, proof, software and writing. No claim of priority or endorsement is made. To report a problem, please identify the version and the relevant lemma or data entry. Especially welcome are checks of the uniform mesh error, the directional count and relevant earlier results. For the density see [Ilmavirta and Paternain, Eq. (32)](https://arxiv.org/pdf/1812.03515). The introduction distinguishes the unrestricted theorem from [recent claims for independent sets](https://rstation.ai/problems/no_three_in_line/papers/147). The comparisons use [Ganz, Proposition 7.3](https://hexagonmath.org/2612.07591v1) and [OEIS A277433](https://oeis.org/A277433).

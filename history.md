@@ -1,5 +1,13 @@
 # Version history
 
+## v1.2 · 2026-12-26 · Revised preprint
+
+- Bounded the error in the reciprocal direction sum, removing the squared logarithm from the asymptotic remainder.
+- Added a weighted incidence inequality, a global lower bound of 12 for independent domination on the 26 by 26 grid, a 91-entry weight table and three checking programs.
+- Added the source of the chord density, distinguished recent claims for independent grids, and clarified ties and endpoint multiplicities.
+- Enabled the fixed-order and pivot audits, a positive control and a second witness check in the existing GitHub Actions job.
+- Extended the existing Node.js checks. The 22-point witness and the Lean sources are unchanged.
+
 ## v1.1.1 · 2026-12-26
 
 - Updated the byline to Xingwu Liu, Mingxing Hu in the preprint, PDF metadata and both project introductions.

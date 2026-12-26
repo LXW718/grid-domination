@@ -1,6 +1,8 @@
 # Scope of the Lean companion
 
-GitHub Actions run #1 at commit 1241b4f passed the reproduction job and all three Lean targets. The v1.1 paper and documentation reflect this result. The verification sources and data remain unchanged. The scope of each target is given below.
+**v1.2 scope.** The Lean files and their package version are unchanged. The new analytic estimate and global lower bound for independent domination are outside the Lean development. The latter uses three integer programs described in Section 4.2. The run mentioned below concerns an earlier commit.
+
+GitHub Actions run #1 at commit 1241b4f passed the reproduction job and all three Lean targets. The v1.1 paper and documentation reflect this result. This historical run does not cover v1.2. The Lean sources and witness data remain unchanged. The scope of each target is given below.
 
 | Target | Checked result | Boundary |
 | --- | --- | --- |

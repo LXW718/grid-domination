@@ -24,8 +24,16 @@ for(let n=13;n<=40;n++){
  if(n===26){
    assert.equal(m,22);
    assert(P.every(([x,y])=>used.has(String([27-x,27-y]))));
-   assert.deepEqual(Object.values(H),[184,224,134,68,28,14,2]);
+   assert.deepEqual(H,{1:184,2:224,3:134,4:68,5:28,6:14,7:2});
  }
  console.log('n='+n,'points='+m,'triples='+triples,'covered='+empty,'multiplicity='+JSON.stringify(H));
 }
 console.log('PASS: 28 boards');
+
+// Check the global lower bound separately from the 28 upper bounds.
+await import('./lower26.mjs');
+
+// The existing workflow invokes this entry point on GitHub-hosted Ubuntu.
+if(process.env.GITHUB_ACTIONS==='true' || process.argv.includes('--audits')){
+  await import('./audits.mjs');
+}

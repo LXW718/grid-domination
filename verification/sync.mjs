@@ -33,3 +33,22 @@ for (const f of ['Geometry.lean','Finite.lean','LocalCheck.lean','Local.lean','C
   assert(!/\b(sorry|admit|axiom|unsafe|partial)\b/.test(read('../'+f)),f);
 }
 console.log('PASS: paper table, reference set, C++ coordinates and Lean witnesses agree.');
+
+const weights=read('weights26.txt').trim().split(/\n/).map(l=>l.trim().split(/\s+/).map(Number));
+assert.deepEqual(weights.shift(),[11763]);
+assert(tex.includes('A=11763'));
+const tab=tex.split('$i\\backslash j$')[1].split('\\bottomrule')[0];
+const rows=tab.split('\n').filter(s=>s.startsWith('\\textcolor{sea}')).map((s,i)=>{
+  const a=s.split('&');
+  assert.equal(a.shift(),'\\textcolor{sea}{\\textbf{'+i+'}}');
+  assert.equal(a.length,13);
+  assert(a.slice(0,i).every(v=>!v.trim()));
+  return a.slice(i).map(v=>Number(v.replace(/\\/g,'').trim()));
+});
+assert.deepEqual(rows,weights);
+console.log('PASS: axial penalty and all 91 weights agree with Table 1.');
+
+const counts=tex.split('\n').filter(s=>s.startsWith('Rooted sets&'))
+   .flatMap(s=>s.split('&').slice(1).map(v=>Number(v.replace(/\D/g,''))));
+assert.deepEqual(counts,[318188,10015980,45858468,47886448,11841980,670164,3600,0]);
+console.log('PASS: Section 4.2 lists all eight expected counts.');
