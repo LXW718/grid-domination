@@ -1,8 +1,8 @@
 # Scope of the Lean companion
 
-The preprint remains v1. This companion is a release candidate. The Lean files are **pending compilation** at packaging time. Check the workflow for the exact commit before citing any Lean result. A successful job covers only the statements described below.
+GitHub Actions run #1 at commit 1241b4f passed the reproduction job and all three Lean targets. The v1.1 paper and documentation reflect this result. The verification sources and data remain unchanged. The scope of each target is given below.
 
-| Target | Intended result | Boundary |
+| Target | Checked result | Boundary |
 | --- | --- | --- |
 | [Finite](../Finite.lean) | One witness theorem and one existential bound per board, plus the half-turn check at 26 | No minimality claim |
 | [Local](../Local.lean) | Evaluation of the mask algorithm on the 22-point witness | Its mathematical reduction is given below in prose |

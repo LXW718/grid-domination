@@ -5,10 +5,10 @@
 \definecolor{sea}{HTML}{006E69}
 \definecolor{navy}{HTML}{19334A}
 \definecolor{warm}{HTML}{AC511F}
-\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A chord-weighted lower bound for geometric domination of square grids}]{hyperref}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Xingwu Liu},pdftitle={A chord-weighted lower bound for geometric domination of square grids}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textsc{Geometric domination of square grids}}
-\fancyhead[R]{\small\color{sea}Preprint \enspace v1}
+\fancyhead[R]{\small\color{sea}Preprint \enspace v1.1}
 \fancyfoot[C]{\small\thepage}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
@@ -25,10 +25,11 @@
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-\noindent{\color{sea}\small\textsc{Discrete geometry}\hfill Preprint v1 \quad 26 December 2026}\par
+\noindent{\color{sea}\small\textsc{Discrete geometry}\hfill Preprint v1.1 \quad 26 December 2026}\par
 \noindent\textcolor{sea}{\rule{\linewidth}{.75pt}}\par\medskip
 {\noindent\LARGE\bfseries\color{navy}A chord-weighted lower bound for geometric\\[3pt]domination of square grids\par}
-\medskip
+\smallskip
+{\noindent\large Xingwu Liu\par}
 \begin{abstract}
 A finite set dominates an integer grid if every unselected grid point lies on a line
 through two selected points. We prove that dominating the $n\times n$ grid requires
@@ -283,12 +284,14 @@ $|S_n|$&24&24&24&26&28&28&28&28&28&28&32&32&32&36\\\bottomrule
 For $n=30$, the bound $25$ in \cite[Table 2]{aeh} is stronger than our
 certificate. We obtained the set in Section~4 by searching over half-turn
 orbits and replacing small groups of orbits to minimize the number of
-uncovered sites. The two verification programs do not depend on the search.
+uncovered sites. The verification programs do not depend on the search.
 
 \small
-\noindent\textbf{Provenance.} AI-assisted research draft. ChatGPT and Codex assisted with
-the proof, computations and manuscript. The analytic argument has not been
-formally verified or peer reviewed. No priority claim is made.
+\noindent\textbf{Verification and provenance.} Lean~4 checked the finite certificates,
+the local computation and a discrete double-counting lemma. The reduction in
+Section~5 and the full proof of Theorem~1 remain unformalized. ChatGPT and
+Codex assisted with the proof, computations and writing. This preprint has
+not been peer reviewed. No priority claim is made.
 \begingroup
 \renewcommand{\refname}{\normalsize References}
 \begin{thebibliography}{3}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}

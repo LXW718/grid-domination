@@ -1,5 +1,10 @@
 # Version history
 
+## v1.1 · 2026-12-26
+
+- Added the author byline for Xingwu Liu and PDF authorship metadata.
+- Recorded all four successful jobs in GitHub Actions run #1 at commit 1241b4f. Only the paper and documentation changed.
+
 ## Verification companion v1.1-rc1 · 2026-12-26
 
 - Added Lean sources and separate CI targets. The local packaging environment could not run Lean.

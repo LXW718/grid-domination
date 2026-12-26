@@ -2,11 +2,13 @@
 
 [英文预印本](paper/grid-domination.pdf) · [LaTeX 源文件](paper/grid-domination.tex) · [全部坐标](verification/cases.json) · [English](README.md)
 
-**第一版，2026 年 12 月 26 日。未经同行评审。**
+**刘兴武（Xingwu Liu）**
 
-**验证包 v1.1-rc1**　[Lean 范围与复现说明](verification/lean.md) · [自动检查配置](.github/workflows/verify.yml)
+**第 1.1 版，2026 年 12 月 26 日。未经同行评审。**
 
-论文正文沿用第一版。28 组数据和两套 C++ 局部检查已在本机通过。打包时 Lean 尚未编译。请将解压后的文件连同隐藏目录 `.github` 放在仓库根目录。启用 Actions 后查看对应提交的 Finite、Local 和 Counting 三项结果。Finite 检查有限构造，Local 计算局部排除程序的返回值，Counting 处理自然数权重的双计数。即使三项都通过，定理 1 的完整解析证明仍未形式化。
+**验证包 v1.1**　[Lean 范围与复现说明](verification/lean.md) · [自动检查配置](.github/workflows/verify.yml)
+
+GitHub Actions 首次运行中，提交 1241b4f 的四项检查全部通过。Lean 4 核验了 28 组有限构造、局部排除程序的计算结果和自然数权重下的双计数引理。第 5 节从计算到交集上界的推理、定理 1 的完整解析证明仍未形式化。本版沿用该次验证的代码与数据。
 
 在一个正方形点阵上选取尽量少的点，要求任意三个已选点不共线，同时任一空位都与两个已选点共线。直线可以向两端无限延伸，斜率不限。论文同时讨论放宽限制后的几何支配问题。
 
