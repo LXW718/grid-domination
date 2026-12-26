@@ -1,0 +1,15 @@
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.exe
+/local26
+/pairs
+.DS_Store
+
+/.lake/
+/intersect26
+*.olean
+*.ilean

@@ -1,0 +1,19 @@
+name = "griddomination"
+version = "1.1.0"
+defaultTargets = ["Geometry", "Finite"]
+
+[[lean_lib]]
+name = "Geometry"
+
+[[lean_lib]]
+name = "Finite"
+
+[[lean_lib]]
+name = "LocalCheck"
+precompileModules = true
+
+[[lean_lib]]
+name = "Local"
+
+[[lean_lib]]
+name = "Counting"

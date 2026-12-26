@@ -1,0 +1,14 @@
+# Version history
+
+## Verification companion v1.1-rc1 · 2026-12-26
+
+- Added Lean sources and separate CI targets. The local packaging environment could not run Lean.
+- Cross-checked all 7,315 cores using a relaxed completion test with 30,684,462 pairs and no survivors.
+- Kept the paper, coordinates, original checkers and search source unchanged.
+
+## v1 · 2026-12-26
+
+- First preprint draft. The chord-weight argument includes a uniform discretization estimate and an explicit order of the remainder.
+- The 22-point certificate supersedes a preliminary 23-point example for the same grid.
+- Verified 28 grid certificates using integer determinants. Reproduced the local exclusion and the seeded 26-grid search.
+- Open questions include the exact minimum at size 26 and the sharp asymptotic constant. No peer review or formal proof is claimed.
