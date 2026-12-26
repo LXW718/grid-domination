@@ -2,13 +2,13 @@
 
 [Read the paper (PDF)](paper/grid-domination.pdf) · [LaTeX](paper/grid-domination.tex) · [中文说明](README.zh-CN.md) · [Verification](#verification) · [History](history.md)
 
-**Xingwu Liu**
+**Xingwu Liu, Mingxing Hu**
 
-**Preprint v1.1 · 26 December 2026 · Open for review**
+**Preprint v1.1.1 · 26 December 2026 · Open for review**
 
 **Verification companion v1.1** · [Lean statements, assumptions and commands](verification/lean.md) · [CI](.github/workflows/verify.yml)
 
-GitHub Actions run #1 passed all four jobs at commit 1241b4f. The 28 certificates, the local computation and a discrete counting lemma were checked. The full analytic bound and the reduction from the local computation to the overlap statement remain outside the Lean proofs. This revision leaves the verification code and data unchanged.
+GitHub Actions run #2 passed all four jobs at commit 49f409e (v1.1). The 28 certificates, the local computation and a discrete counting lemma were checked. The full analytic bound and the reduction from the local computation to the overlap statement remain outside the Lean proofs. This revision leaves the verification code and data unchanged.
 
 How few points can one select on a square grid before every remaining point lies on a line through two selected points? If the chosen points must themselves have no collinear triple, this asks for the smallest inclusion-maximal no-three-in-line set.
 

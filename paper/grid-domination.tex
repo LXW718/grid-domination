@@ -1,15 +1,27 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[a4paper,left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=23pt,headsep=15pt,footskip=29pt]{geometry}
 \usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype,booktabs,graphicx,tikz,fancyhdr}
+\usepackage[scale=0.92]{tgheros}
+\usepackage{array}
+\definecolor{ink}{HTML}{182536}
+\definecolor{muted}{HTML}{465D70}
 \definecolor{sea}{HTML}{006E69}
 \definecolor{navy}{HTML}{19334A}
 \definecolor{warm}{HTML}{AC511F}
-\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Xingwu Liu},pdftitle={A chord-weighted lower bound for geometric domination of square grids}]{hyperref}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Xingwu Liu, Mingxing Hu},pdftitle={A chord-weighted lower bound for geometric domination of square grids}]{hyperref}
+\newcommand{\folio}{\sffamily\small\textcolor{sea}{\textbf{\thepage}}\textcolor{muted}{\enspace/\enspace\pageref*{lasttext}}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\textsc{Geometric domination of square grids}}
-\fancyhead[R]{\small\color{sea}Preprint \enspace v1.1}
-\fancyfoot[C]{\small\thepage}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}Geometric domination of square grids}
+\fancyhead[R]{\sffamily\small\color{muted}Xingwu Liu \enspace\textperiodcentered\enspace Mingxing Hu}
+\fancyfoot[L]{\raggedright\sffamily\footnotesize\color{muted}Preprint v1.1.1 \quad\textcolor{sea}{\textperiodcentered}\quad 26 December 2026}
+\fancyfoot[R]{\folio}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea!55}\leaders\hrule height 0.5pt\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{navy!28}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrule}{}}
+\newtheoremstyle{grid}{5pt}{5pt}{\itshape}{}{\normalfont\bfseries\color{sea}}{.}{.55em}{}
+\theoremstyle{grid}
 \newtheorem{thm}{Theorem}
 \newtheorem{lem}[thm]{Lemma}
 \newtheorem{prop}[thm]{Proposition}
@@ -17,20 +29,29 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\I}{\mathcal I}
 \newcommand{\D}{\mathcal D}
-\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\heading}[2]{\par\addvspace{10pt}\noindent{\sffamily\bfseries\fontsize{14}{16}\selectfont\textcolor{sea}{#1}\enspace\textcolor{navy}{#2}}\par\nobreak\vspace{2pt}}
 \newcommand{\bN}[1]{\textcolor{sea}{\textbf{#1}}}
-\setlength{\parskip}{3pt}
-\setlength{\parindent}{14pt}
+\newcommand{\proofhead}[1]{{\textcolor{navy}{\textbf{#1}}}}
+\renewcommand{\proofname}{\proofhead{Proof}}
+\setlength{\parskip}{2.4pt}
+\setlength{\parindent}{13pt}
 \setlength{\emergencystretch}{1em}
 \raggedbottom
 \begin{document}
-\thispagestyle{plain}
-\noindent{\color{sea}\small\textsc{Discrete geometry}\hfill Preprint v1.1 \quad 26 December 2026}\par
-\noindent\textcolor{sea}{\rule{\linewidth}{.75pt}}\par\medskip
-{\noindent\LARGE\bfseries\color{navy}A chord-weighted lower bound for geometric\\[3pt]domination of square grids\par}
-\smallskip
-{\noindent\large Xingwu Liu\par}
-\begin{abstract}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\parskip}{4.3pt}\setlength{\abovedisplayskip}{10pt}\setlength{\belowdisplayskip}{10pt}\thispagestyle{opening}
+\noindent{\sffamily\small\bfseries\color{sea}DISCRETE GEOMETRY\hfill\mdseries\color{muted}Preprint \enspace v1.1.1}\par
+\vspace{-4pt}
+\noindent\textcolor{sea}{\rule{\linewidth}{.9pt}}\par\vspace{5pt}
+{\noindent\fontsize{22}{24}\selectfont\bfseries\color{navy}A chord-weighted lower bound for geometric\\domination of square grids\par}
+\vspace{3pt}
+{\noindent\sffamily\large\color{sea}\textbf{Xingwu Liu, Mingxing Hu}\par}
+\vspace{7pt}
+\begingroup\setlength{\leftskip}{9pt}\setlength{\rightskip}{9pt}\noindent\textbf{\color{navy}Abstract.}\enspace
 A finite set dominates an integer grid if every unselected grid point lies on a line
 through two selected points. We prove that dominating the $n\times n$ grid requires
 at least $(\pi/3)^{1/3}n^{2/3}-O(n^{1/3}\log^2 n)$ points, even when the selected
@@ -38,8 +59,8 @@ points may lie outside the grid. The proof weights an inscribed disk so that all
 nondegenerate chords have the same integral before truncation. Separately, we give
 a maximal no-three-in-line set of size $22$ on the $26\times26$ grid. A finite
 search excludes every smaller solution sharing at least $18$ of its points.
-\end{abstract}
-\heading{1\quad The problem and the two bounds}
+\par\endgroup
+\heading{1}{The problem and the two bounds}
 Let $G_n=\{1,\ldots,n\}^2$. A set $S$ \emph{dominates} $G_n$ if each
 $p\in G_n\setminus S$ is collinear with two distinct elements of $S$.
 Write $\D_n^*$ for the minimum cardinality with $S\subset\R^2$,
@@ -74,8 +95,7 @@ coordinates there reduce the upper bound $24$ in \cite[Table 2]{aeh}
 and \cite{oeis} to $22$ at $n=26$. The local exclusion does not decide whether
 a different configuration with at most $21$ points exists.
 
-\newpage
-\heading{2\quad From chords to lattice sums}
+\heading{2}{From chords to lattice sums}
 Translate the centre of $G_n$ to the origin and scale by $1/n$. The grid is now
 the set of cell centres of the unit square $[-1/2,1/2]^2$. Write $R=1/2$ and,
 for $M\ge2$, put
@@ -89,7 +109,7 @@ for $M\ge2$, put
 Let $W_n(M)$ denote the sum of these weights over the rescaled grid.
 An integer vector is primitive if its coordinates have greatest common divisor one.
 
-\begin{lem}\label{cap}
+\newpage\setlength{\parskip}{4.1pt}\begin{lem}\label{cap}
 Uniformly for $M\ge2$,
 \begin{align}
  \big|W_n(M)-\pi n^2(1-1/M)\big|&\le 8Mn, \label{mass}\\
@@ -132,8 +152,7 @@ past the square adds zeros. Dividing the mesh estimate by $q/n$ proves
 \eqref{single}. A tangent or disjoint line has weight zero.
 \end{proof}
 
-\newpage
-\heading{3\quad Counting directions and proving the bound}
+\heading{3}{Counting directions and proving the bound}
 Identify opposite primitive vectors, retaining one representative per direction.
 List their Euclidean lengths $q_1\le q_2\le\cdots$, with ties counted separately.
 \begin{lem}\label{dir}
@@ -157,10 +176,8 @@ $\sqrt{\pi j/3}\pm K\log(2j)$ with sufficiently large fixed $K$ brackets
 $q_j$ for all large $j$, even in the presence of ties. Hence
 $q_j^{-1}=\sqrt{3/(\pi j)}+O(\log(2j)/j)$. Summing proves the claim.
 \end{proof}
-\begin{proof}[Proof of Theorem~\ref{main}]
-Let $S$ be any dominating set of size $s$, in the same rescaled coordinates.
-We may assume $2\le s\le 2n^{2/3}$, since larger sets already satisfy the
-assertion. Let $\mathcal L$ consist of the distinct lines spanned by $S$.
+\newpage\setlength{\parskip}{2.1pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\begin{proof}[\proofhead{Proof of Theorem~\ref{main}}]
+Let $S$ dominate the rescaled grid. We may assume $2\le s=|S|\le 2n^{2/3}$ since larger sets already satisfy the bound. Let $\mathcal L$ consist of the distinct lines spanned by $S$.
 Each $p\in S$ lies on at most $s-1$ such lines, with distinct directions.
 Among these, lines containing at least two grid points have total contribution
 from the $\pi n/q$ terms at most $\pi n\sum_{j=1}^{s-1}q_j^{-1}$.
@@ -171,7 +188,7 @@ line of $\mathcal L$, and each line is counted at least twice when summing over
 $p\in S$. Nonnegativity and Lemma~\ref{cap} therefore give
 \[
  \pi n^2(1-1/M)-8Mn
- \le Ms+\frac{s}{2}\left(\pi n\sum_{j=1}^{s-1}q_j^{-1}+4M(s-1)\right).
+ \le Ms+\frac{s}{2}\biggl(\pi n\sum\nolimits_{j=1}^{s-1}q_j^{-1}+4M(s-1)\biggr).
 \]
 Take $M=\max(2,n^{1/3})$. Using Lemma~\ref{dir} and $s\le 2n^{2/3}$ yields
 \[
@@ -184,10 +201,8 @@ The mean value theorem gives the stated error, and increasing $C$ covers
 the remaining finitely many $n$.
 \end{proof}
 
-\newpage
-\heading{4\quad A 22-point certificate on the $26\times26$ grid}
-Return to integer coordinates. Define $\rho(x,y)=(27-x,27-y)$ and
-$S=A\cup\rho(A)$, where
+\heading{4}{A 22-point certificate on the $26\times26$ grid}
+In integer coordinates let $\rho(x,y)=(27-x,27-y)$ and $S=A\cup\rho(A)$, where
 \[
 \begin{aligned}
  A=\{&(5,10),(6,6),(8,9),(9,15),(10,5),(11,14),\\
@@ -195,57 +210,66 @@ $S=A\cup\rho(A)$, where
 \end{aligned}
 \]
 \begin{center}
-\begin{minipage}[c]{.47\linewidth}\centering
-\begin{tikzpicture}[x=.255cm,y=.255cm]
+\begin{minipage}[c]{.555\linewidth}\centering
+\begin{tikzpicture}[x=.314cm,y=.314cm]
+\fill[sea!2] (.5,.5) rectangle (26.5,26.5);
 \foreach \j in {1,5,10,15,20,26}{
  \draw[black!13,thin] (\j,1)--(\j,26) (1,\j)--(26,\j);
  \node[below,font=\scriptsize] at (\j,1){\j};
  \node[left,font=\scriptsize] at (1,\j){\j};}
-\foreach \x in {1,...,26}{\foreach \y in {1,...,26}{\fill[navy!43] (\x,\y) circle[radius=.48pt];}}
+\foreach \x in {1,...,26}{\foreach \y in {1,...,26}{\fill[navy!49] (\x,\y) circle[radius=.60pt];}}
 \foreach \x/\y in {5/10,6/6,8/9,9/15,10/5,11/14,11/15,12/16,12/18,13/14,13/16}{
- \fill[sea] (\x,\y) circle[radius=2.25pt];
+ \fill[sea] (\x,\y) circle[radius=2.8pt];
  \fill[warm] ({27-\x},{27-\y}) +(-.28,-.28) rectangle +(.28,.28);}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{.49\linewidth}
+\begin{minipage}[c]{.42\linewidth}
 \small
-\textbf{Figure 1.} Circles mark $A$ and squares mark $\rho(A)$. For an empty
-site $p$, let $h(p)$ count the pairs in $S$ whose line contains $p$. The
-distribution is as follows.
-\begin{center}
-\begin{tabular}{rr}\toprule
-$h$ & Sites with $h(p)=h$\\\midrule
-0&0\\1&184\\2&224\\3&134\\4&68\\5&28\\6&14\\7&2\\\midrule
-Total&654\\\bottomrule
-\end{tabular}
-\end{center}
+{\sffamily\bfseries\large\color{navy}Figure 1. Secant coverage\par}
+\smallskip
+\noindent\tikz\fill[sea] (0,0) circle[radius=2.8pt];\enspace $A$\qquad
+\tikz\fill[warm] (0,0) rectangle (5.3pt,5.3pt);\enspace $\rho(A)$\par
+\medskip
+\noindent For each empty site $p$, $h(p)$ counts the secants through $p$.\par\medskip
+{\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrl@{}}\toprule
+$h$ & Sites & \textcolor{muted}{Frequency}\\\midrule
+0&0&\textcolor{sea!82}{\rule{0.0pt}{5pt}}\\
+1&184&\textcolor{sea!82}{\rule{69.92pt}{5pt}}\\
+2&224&\textcolor{sea!82}{\rule{85.12pt}{5pt}}\\
+3&134&\textcolor{sea!82}{\rule{50.92pt}{5pt}}\\
+4&68&\textcolor{sea!82}{\rule{25.84pt}{5pt}}\\
+5&28&\textcolor{sea!82}{\rule{10.64pt}{5pt}}\\
+6&14&\textcolor{sea!82}{\rule{5.32pt}{5pt}}\\
+7&2&\textcolor{sea!82}{\rule{0.76pt}{5pt}}\\
+\midrule
+Total&\textbf{654}&\\\bottomrule
+\end{tabular*}}
 \end{minipage}
 \end{center}
 \begin{prop}\label{finite}
 $10\le\I_{26}\le22$.
 \end{prop}
 \begin{proof}
-For the upper bound, evaluate
-$\Delta(a,b,p)=(b_x-a_x)(p_y-a_y)-(b_y-a_y)(p_x-a_x)$.
-None of the $\binom{22}{3}=1540$ triples in $S$ has zero determinant.
-For each empty site, counting zeros over the $231$ unordered pairs gives
-Figure~1. Thus $S$ is in general position and dominates every site.
-These integer calculations are reproduced by \texttt{verify.mjs}.
+The verifier \texttt{verify.mjs} uses
+\[
+\Delta(a,b,p)=(b_x-a_x)(p_y-a_y)-(b_y-a_y)(p_x-a_x).
+\]
+All $1540$ triples in $S$ give nonzero values. Testing the $231$ pairs at each
+empty site gives Figure~1, with no uncovered site.
 
-For the lower bound suppose $s\le9$ points in general position suffice.
-In each direction there are at most $\lfloor s/2\rfloor\le4$ secants, since
-parallel secants use disjoint pairs. If a primitive vector has maximum absolute
-coordinate $d$, its line contains at most $1+\lfloor25/d\rfloor$ sites,
-including the selected pair. There are four unoriented primitive directions
-each for $d=1$ and $d=2$. Of at most $36$ secants, at most $16$ in each
-of these two classes can contribute up to $24$ and $11$ further sites,
-respectively. Each other secant contributes at most $7$. Even filling the
-most productive classes first covers at most
+Suppose $s\le9$ points in general position suffice. Each direction admits at most
+four secants since parallel secants use disjoint pairs. For a primitive step of
+maximum coordinate magnitude $d$, a secant covers at most $\lfloor25/d\rfloor-1$
+sites besides its endpoints. Each of $d=1,2$ has four unoriented directions,
+hence at most $16$ secants, covering at most $24$ and $11$ extra sites apiece,
+respectively. All others cover at most $7$. Allocating the $36$ possible
+secants to the best classes first gives at most
 $9+16\cdot24+16\cdot11+4\cdot7=597<676$ sites.
 \end{proof}
 
 \newpage
-\heading{5\quad What a smaller configuration must change}
+\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}\heading{5}{What a smaller configuration must change}
 \begin{prop}[Computer-assisted local exclusion]
 Every independent dominating set $T$ on $G_{26}$ with $|T|\le21$
 satisfies $|T\cap S|\le17$, where $S$ is the set in Section~4.
@@ -269,31 +293,44 @@ The program \texttt{local26.cpp} tests the empty choice and all such choices
 of sizes $1,2,3$ for each of the $\binom{22}{18}=7315$ cores. The sizes of
 $H$ range from $22$ to $143$. In no case does the union equal $H$.
 \end{proof}
-\heading{6\quad Additional finite certificates}
+\heading{6}{Additional finite certificates}
 The second and fourth rows below give sizes of verified sets in
 \texttt{cases.json}. Each entry is an upper bound, with no optimality claim.
 \begin{center}\small
-\setlength{\tabcolsep}{5.5pt}
-\begin{tabular}{@{}l*{14}{r}@{}}\toprule
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{14}{r}@{}}\toprule
 $n$&13&14&15&16&17&18&19&20&21&22&23&24&25&26\\
 $|S_n|$&12&12&14&14&15&16&16&16&16&18&20&20&22&\bN{22}\\\midrule
 $n$&27&28&29&30&31&32&33&34&35&36&37&38&39&40\\
 $|S_n|$&24&24&24&26&28&28&28&28&28&28&32&32&32&36\\\bottomrule
-\end{tabular}
+\end{tabular*}
 \end{center}
 For $n=30$, the bound $25$ in \cite[Table 2]{aeh} is stronger than our
 certificate. We obtained the set in Section~4 by searching over half-turn
 orbits and replacing small groups of orbits to minimize the number of
 uncovered sites. The verification programs do not depend on the search.
 
-\small
-\noindent\textbf{Verification and provenance.} Lean~4 checked the finite certificates,
-the local computation and a discrete double-counting lemma. The reduction in
-Section~5 and the full proof of Theorem~1 remain unformalized. ChatGPT and
-Codex assisted with the proof, computations and writing. This preprint has
-not been peer reviewed. No priority claim is made.
-\begingroup
-\renewcommand{\refname}{\normalsize References}
+
+\heading{7}{Verification and provenance}
+The Lean~4 checks cover three parts of this paper. The finite calculations
+use \texttt{native\_decide} and therefore rely on Lean's native evaluation mechanism.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textbf{Lean target}&\textbf{Scope}\\\midrule
+\texttt{Finite}&The 28 grid certificates and the half-turn symmetry at $n=26$.\\
+\texttt{Local}&The result of the local exclusion computation in Section~5.\\
+\texttt{Counting}&A discrete double-counting lemma with natural-number weights.\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\noindent The reduction in Section~5 and the full proof of Theorem~1 remain unformalized.
+ChatGPT and Codex assisted with the proof, computations and writing.
+This preprint has not been peer reviewed. No priority claim is made.
+\begingroup\small
+\renewcommand{\refname}{\sffamily\large\color{navy}References}
 \begin{thebibliography}{3}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{aeh} O. Aichholzer, D. Eppstein and E.-M. Hainzl.
 Geometric dominating sets---a minimum version of the No-Three-In-Line Problem.
@@ -308,4 +345,4 @@ Martin Gardner's minimal no-3-in-a-line problem, all slopes version.
 Accessed 26 December 2026.
 \end{thebibliography}
 \endgroup
-\end{document}
+\label{lasttext}\end{document}

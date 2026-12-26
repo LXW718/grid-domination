@@ -1,5 +1,11 @@
 # Version history
 
+## v1.1.1 · 2026-12-26
+
+- Updated the byline to Xingwu Liu, Mingxing Hu in the preprint, PDF metadata and both project introductions.
+- Reflowed the paper into four A4 pages, enlarged the grid diagram and added a frequency chart and a table of the Lean checks.
+- The mathematical claims, proof strategy, coordinates and verification code are unchanged from v1.1.
+
 ## v1.1 · 2026-12-26
 
 - Added the author byline for Xingwu Liu and PDF authorship metadata.
