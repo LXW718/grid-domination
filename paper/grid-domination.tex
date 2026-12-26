@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype,booktabs,graphicx,tikz,fancyhdr}
+\definecolor{sea}{HTML}{006E69}
+\definecolor{navy}{HTML}{19334A}
+\definecolor{warm}{HTML}{AC511F}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={A chord-weighted lower bound for geometric domination of square grids}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Geometric domination of square grids}}
+\fancyhead[R]{\small\color{sea}Preprint \enspace v1}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\bN}[1]{\textcolor{sea}{\textbf{#1}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{14pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{sea}\small\textsc{Discrete geometry}\hfill Preprint v1 \quad 26 December 2026}\par
+\noindent\textcolor{sea}{\rule{\linewidth}{.75pt}}\par\medskip
+{\noindent\LARGE\bfseries\color{navy}A chord-weighted lower bound for geometric\\[3pt]domination of square grids\par}
+\medskip
+\begin{abstract}
+A finite set dominates an integer grid if every unselected grid point lies on a line
+through two selected points. We prove that dominating the $n\times n$ grid requires
+at least $(\pi/3)^{1/3}n^{2/3}-O(n^{1/3}\log^2 n)$ points, even when the selected
+points may lie outside the grid. The proof weights an inscribed disk so that all
+nondegenerate chords have the same integral before truncation. Separately, we give
+a maximal no-three-in-line set of size $22$ on the $26\times26$ grid. A finite
+search excludes every smaller solution sharing at least $18$ of its points.
+\end{abstract}
+\heading{1\quad The problem and the two bounds}
+Let $G_n=\{1,\ldots,n\}^2$. A set $S$ \emph{dominates} $G_n$ if each
+$p\in G_n\setminus S$ is collinear with two distinct elements of $S$.
+Write $\D_n^*$ for the minimum cardinality with $S\subset\R^2$,
+$\D_n$ for the minimum with $S\subseteq G_n$, and $\I_n$ for the latter minimum
+subject also to no three points of $S$ being collinear. Thus
+\[
+ \D_n^*\le \D_n\le\I_n.
+\]
+The last parameter is the smallest size of an inclusion-maximal no-three-in-line
+set \cite{aeh,oeis}. Indeed, adding a grid point breaks general position precisely
+when it lies on a line already determined by the set. All slopes are allowed.
+
+\begin{thm}\label{main}
+There is an absolute constant $C$ such that, for all $n\ge2$,
+\[
+ \D_n^* \ \ge\ \left(\frac{\pi}{3}\right)^{1/3}n^{2/3}
+             - C n^{1/3}\log^2(2n).
+\]
+In particular $\liminf_{n\to\infty}\I_n/n^{2/3}\ge(\pi/3)^{1/3}=1.01549\ldots$.
+\end{thm}
+
+Aichholzer, Eppstein and Hainzl \cite{aeh} give a lower bound of order $n^{2/3}$.
+Ganz \cite[Proposition 7.3 and Section 15]{ganz} obtains the leading lower-bound
+constant $(\pi^2/12)^{1/3}=0.93693\ldots$ by counting primitive directions.
+We change both the measure of a line and the norm used to order directions.
+The disk weight makes the continuous capacity of a line independent of its
+distance from the centre. The remaining discrete cost depends on the Euclidean
+length of a primitive step along that line.
+
+The finite result in Section~4 does not use Theorem~\ref{main}. The explicit
+coordinates there reduce the upper bound $24$ in \cite[Table 2]{aeh}
+and \cite{oeis} to $22$ at $n=26$. The local exclusion does not decide whether
+a different configuration with at most $21$ points exists.
+
+\newpage
+\heading{2\quad From chords to lattice sums}
+Translate the centre of $G_n$ to the origin and scale by $1/n$. The grid is now
+the set of cell centres of the unit square $[-1/2,1/2]^2$. Write $R=1/2$ and,
+for $M\ge2$, put
+\[
+ w_M(x)=
+ \begin{cases}
+ \min\{M,(R^2-\|x\|_2^2)^{-1/2}\},&\|x\|_2<R,\\
+ 0,&\|x\|_2\ge R.
+ \end{cases}
+\]
+Let $W_n(M)$ denote the sum of these weights over the rescaled grid.
+An integer vector is primitive if its coordinates have greatest common divisor one.
+
+\begin{lem}\label{cap}
+Uniformly for $M\ge2$,
+\begin{align}
+ \big|W_n(M)-\pi n^2(1-1/M)\big|&\le 8Mn, \label{mass}\\
+ \sum_{x\text{ on }\ell} w_M(x)&\le \frac{\pi n}{q}+4M, \label{single}
+\end{align}
+where the sum in \eqref{single} runs over grid points and $\ell$ contains at least
+two such points with primitive direction of Euclidean length $q$.
+\end{lem}
+\begin{proof}
+For a compactly supported function $f$ of bounded variation, step $h>0$ and
+arbitrary shift $u$,
+\[
+ \left|h\sum_{k\in\Z} f(u+kh)-\int_\R f(t)\,dt\right|
+ \le h\,\operatorname{Var}(f).
+\]
+Compare each integral over a mesh interval with its left endpoint rectangle
+and sum the variations. The restriction of $w_M$ to any line has variation
+at most $4M$: two boundary jumps and at most two monotone pieces inside.
+This includes the case where an endpoint is a lattice point.
+
+Set $b=\sqrt{R^2-M^{-2}}$. Polar integration gives
+\[
+ \int_{\R^2}w_M=2\pi\int_0^b\frac{r\,dr}{\sqrt{R^2-r^2}}
+                  +\pi M(R^2-b^2)=\pi(1-1/M).
+\]
+Apply the mesh estimate first to each horizontal row. After normalization by
+$n^2$, the error is at most $4M/n$. Apply it again to
+$y\mapsto\int_\R w_M(x,y)\,dx$. Its variation is at most the integral of the
+vertical variations, hence at most $4M$ since the support has width one.
+This proves \eqref{mass}.
+
+On a nondegenerate chord of half-length $a$, measure signed distance $t$ from
+its midpoint. Before truncation the integral is
+\[
+ \int_{-a}^a\frac{dt}{\sqrt{a^2-t^2}}=\pi.
+\]
+Truncation can only decrease it. The grid points along the line are spaced
+$q/n$ apart, since the direction vector is primitive. Extending the progression
+past the square adds zeros. Dividing the mesh estimate by $q/n$ proves
+\eqref{single}. A tangent or disjoint line has weight zero.
+\end{proof}
+
+\newpage
+\heading{3\quad Counting directions and proving the bound}
+Identify opposite primitive vectors, retaining one representative per direction.
+List their Euclidean lengths $q_1\le q_2\le\cdots$, with ties counted separately.
+\begin{lem}\label{dir}
+For $m\ge1$,
+\[
+ \sum_{j=1}^m q_j^{-1}=2\sqrt{3m/\pi}+O(\log^2(2m)).
+\]
+\end{lem}
+\begin{proof}
+The number $B(T)$ of nonzero integer vectors of length at most $T$ is
+$\pi T^2+O(T)$ for $T\ge1$, by placing a unit square around each lattice point
+and comparing disks of radii $T\pm\sqrt{2}/2$. By M\"obius inversion the number
+of unoriented primitive directions up to this length is
+\[
+ N(T)=\tfrac12\sum_{d\le T}\mu(d) B(T/d)
+     =\tfrac3\pi T^2+O(T\log(2T)).
+\]
+Here $\sum_{d\ge1}\mu(d)d^{-2}=1/\zeta(2)=6/\pi^2$, and the tail beyond $T$
+is $O(1/T)$. Evaluating the last estimate at
+$\sqrt{\pi j/3}\pm K\log(2j)$ with sufficiently large fixed $K$ brackets
+$q_j$ for all large $j$, even in the presence of ties. Hence
+$q_j^{-1}=\sqrt{3/(\pi j)}+O(\log(2j)/j)$. Summing proves the claim.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $S$ be any dominating set of size $s$, in the same rescaled coordinates.
+We may assume $2\le s\le 2n^{2/3}$, since larger sets already satisfy the
+assertion. Let $\mathcal L$ consist of the distinct lines spanned by $S$.
+Each $p\in S$ lies on at most $s-1$ such lines, with distinct directions.
+Among these, lines containing at least two grid points have total contribution
+from the $\pi n/q$ terms at most $\pi n\sum_{j=1}^{s-1}q_j^{-1}$.
+Every other line has grid weight at most $M$, even when its direction is irrational.
+
+Count selected grid points separately. Every remaining point lies on at least one
+line of $\mathcal L$, and each line is counted at least twice when summing over
+$p\in S$. Nonnegativity and Lemma~\ref{cap} therefore give
+\[
+ \pi n^2(1-1/M)-8Mn
+ \le Ms+\frac{s}{2}\left(\pi n\sum_{j=1}^{s-1}q_j^{-1}+4M(s-1)\right).
+\]
+Take $M=\max(2,n^{1/3})$. Using Lemma~\ref{dir} and $s\le 2n^{2/3}$ yields
+\[
+ \pi n^2\le\pi n\sqrt{3/\pi}\,s^{3/2}
+               +O\big(n^{5/3}\log^2(2n)\big).
+\]
+Divide by $\pi n^2$ and raise the resulting lower bound on
+$(s/n^{2/3})^{3/2}$ to the power $2/3$ for sufficiently large $n$.
+The mean value theorem gives the stated error, and increasing $C$ covers
+the remaining finitely many $n$.
+\end{proof}
+
+\newpage
+\heading{4\quad A 22-point certificate on the $26\times26$ grid}
+Return to integer coordinates. Define $\rho(x,y)=(27-x,27-y)$ and
+$S=A\cup\rho(A)$, where
+\[
+\begin{aligned}
+ A=\{&(5,10),(6,6),(8,9),(9,15),(10,5),(11,14),\\
+     &(11,15),(12,16),(12,18),(13,14),(13,16)\}.
+\end{aligned}
+\]
+\begin{center}
+\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}[x=.255cm,y=.255cm]
+\foreach \j in {1,5,10,15,20,26}{
+ \draw[black!13,thin] (\j,1)--(\j,26) (1,\j)--(26,\j);
+ \node[below,font=\scriptsize] at (\j,1){\j};
+ \node[left,font=\scriptsize] at (1,\j){\j};}
+\foreach \x in {1,...,26}{\foreach \y in {1,...,26}{\fill[navy!43] (\x,\y) circle[radius=.48pt];}}
+\foreach \x/\y in {5/10,6/6,8/9,9/15,10/5,11/14,11/15,12/16,12/18,13/14,13/16}{
+ \fill[sea] (\x,\y) circle[radius=2.25pt];
+ \fill[warm] ({27-\x},{27-\y}) +(-.28,-.28) rectangle +(.28,.28);}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\small
+\textbf{Figure 1.} Circles mark $A$ and squares mark $\rho(A)$. For an empty
+site $p$, let $h(p)$ count the pairs in $S$ whose line contains $p$. The
+distribution is as follows.
+\begin{center}
+\begin{tabular}{rr}\toprule
+$h$ & Sites with $h(p)=h$\\\midrule
+0&0\\1&184\\2&224\\3&134\\4&68\\5&28\\6&14\\7&2\\\midrule
+Total&654\\\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+\end{center}
+\begin{prop}\label{finite}
+$10\le\I_{26}\le22$.
+\end{prop}
+\begin{proof}
+For the upper bound, evaluate
+$\Delta(a,b,p)=(b_x-a_x)(p_y-a_y)-(b_y-a_y)(p_x-a_x)$.
+None of the $\binom{22}{3}=1540$ triples in $S$ has zero determinant.
+For each empty site, counting zeros over the $231$ unordered pairs gives
+Figure~1. Thus $S$ is in general position and dominates every site.
+These integer calculations are reproduced by \texttt{verify.mjs}.
+
+For the lower bound suppose $s\le9$ points in general position suffice.
+In each direction there are at most $\lfloor s/2\rfloor\le4$ secants, since
+parallel secants use disjoint pairs. If a primitive vector has maximum absolute
+coordinate $d$, its line contains at most $1+\lfloor25/d\rfloor$ sites,
+including the selected pair. There are four unoriented primitive directions
+each for $d=1$ and $d=2$. Of at most $36$ secants, at most $16$ in each
+of these two classes can contribute up to $24$ and $11$ further sites,
+respectively. Each other secant contributes at most $7$. Even filling the
+most productive classes first covers at most
+$9+16\cdot24+16\cdot11+4\cdot7=597<676$ sites.
+\end{proof}
+
+\newpage
+\heading{5\quad What a smaller configuration must change}
+\begin{prop}[Computer-assisted local exclusion]
+Every independent dominating set $T$ on $G_{26}$ with $|T|\le21$
+satisfies $|T\cap S|\le17$, where $S$ is the set in Section~4.
+\end{prop}
+\begin{proof}
+If $|T\cap S|\ge18$, choose $C\subseteq T\cap S$ of size $18$. Delete from
+$G_{26}$ all points on secants of $C$, including $C$ itself, and call the
+remainder $H$. Necessarily $T=C\cup U$ for some $U\subseteq H$ with $|U|\le3$.
+For $u,v\in H$, $u\ne v$, form the masks
+\[
+ B_u=\{u\}\cup\{p\in H:\exists c\in C,\ \Delta(c,u,p)=0\},\qquad
+ B_{uv}=\{p\in H\setminus\{u,v\}:\Delta(u,v,p)=0\}.
+\]
+For each partial choice $U$, its covered portion of $H$ is exactly
+$\bigcup_{u\in U}B_u\cup\bigcup_{\{u,v\}\subseteq U}B_{uv}$, by separating
+secants according to their endpoints. Enumerate additions in increasing
+index order, skipping a new site if already covered: it would create a
+collinear triple. No legal completion is discarded.
+
+The program \texttt{local26.cpp} tests the empty choice and all such choices
+of sizes $1,2,3$ for each of the $\binom{22}{18}=7315$ cores. The sizes of
+$H$ range from $22$ to $143$. In no case does the union equal $H$.
+\end{proof}
+\heading{6\quad Additional finite certificates}
+The second and fourth rows below give sizes of verified sets in
+\texttt{cases.json}. Each entry is an upper bound, with no optimality claim.
+\begin{center}\small
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{@{}l*{14}{r}@{}}\toprule
+$n$&13&14&15&16&17&18&19&20&21&22&23&24&25&26\\
+$|S_n|$&12&12&14&14&15&16&16&16&16&18&20&20&22&\bN{22}\\\midrule
+$n$&27&28&29&30&31&32&33&34&35&36&37&38&39&40\\
+$|S_n|$&24&24&24&26&28&28&28&28&28&28&32&32&32&36\\\bottomrule
+\end{tabular}
+\end{center}
+For $n=30$, the bound $25$ in \cite[Table 2]{aeh} is stronger than our
+certificate. We obtained the set in Section~4 by searching over half-turn
+orbits and replacing small groups of orbits to minimize the number of
+uncovered sites. The two verification programs do not depend on the search.
+
+\small
+\noindent\textbf{Provenance.} AI-assisted research draft. ChatGPT and Codex assisted with
+the proof, computations and manuscript. The analytic argument has not been
+formally verified or peer reviewed. No priority claim is made.
+\begingroup
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{3}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{aeh} O. Aichholzer, D. Eppstein and E.-M. Hainzl.
+Geometric dominating sets---a minimum version of the No-Three-In-Line Problem.
+\emph{Computational Geometry} 108 (2023), 101913.
+\href{https://doi.org/10.1016/j.comgeo.2022.101913}{DOI} \enspace
+\href{https://arxiv.org/abs/2203.13170}{arXiv:2203.13170}.
+\bibitem{ganz} D. Ganz. Geometric domination in lattice grids: the order $n^{2/3}$,
+higher dimensions, lattice polygons, multiple domination and related collinearity problems.
+\href{https://hexagonmath.org/2612.07591v1}{Hexagon 2612.07591v1} (2026).
+\bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A277433}{A277433},
+Martin Gardner's minimal no-3-in-a-line problem, all slopes version.
+Accessed 26 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
