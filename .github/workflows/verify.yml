@@ -1,0 +1,49 @@
+name: Verify grid domination
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check source agreement and every board
+        run: |
+          node verification/sync.mjs
+          node verification/verify.mjs
+      - name: Enumerate independent extensions
+        run: |
+          g++ -std=c++17 -O3 verification/local26.cpp -o local26
+          ./local26
+      - name: Intersect constraints without independence pruning
+        shell: bash
+        run: |
+          g++ -std=c++17 -O3 verification/intersect26.cpp -o intersect26
+          node -e "for (const p of require('./verification/cases.json')[26]) console.log(...p)" | ./intersect26
+  lean:
+    needs: reproduce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [Finite, Local, Counting]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch pinned Lean release
+        shell: bash
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.19.0
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check Lean declarations
+        run: |
+          lean --version
+          lake build ${{ matrix.target }}
